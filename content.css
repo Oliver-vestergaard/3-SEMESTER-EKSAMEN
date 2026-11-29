@@ -372,6 +372,8 @@ main {
 
 .About_Photo {
   display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
   min-width: 0;
   min-height: 32rem;
   place-items: center;
@@ -387,14 +389,22 @@ main {
   grid-area: entrance;
 }
 
-.About_Photo_Arch {
-  width: clamp(11rem, 32vw, 18rem);
-  aspect-ratio: 643 / 823;
+.About_Photo > img {
+  display: block;
+  grid-column: 2 / 6;
+  width: 100%;
+  height: auto;
+}
+
+.Previous_Works_Arch {
   position: relative;
+  width: clamp(11rem, 32vw, 18rem);
+  min-height: 0;
+  aspect-ratio: 643 / 823;
   border-radius: 50% 50% 0 0;
 }
 
-.About_Photo_Arch::before {
+.Previous_Works_Arch::before {
   position: absolute;
   inset: clamp(-1.5rem, -2vw, -0.9rem) clamp(-1.5rem, -2vw, -0.9rem) 0;
   border-radius: inherit;
@@ -403,7 +413,7 @@ main {
   content: "";
 }
 
-.About_Photo_Arch img {
+.Previous_Works_Arch img {
   display: block;
   position: relative;
   z-index: 1;
@@ -505,10 +515,6 @@ main {
   padding: 1.5rem 0.5rem 0;
   scroll-snap-align: start;
   text-align: center;
-}
-
-.Previous_Works_Arch {
-  min-height: 0;
 }
 
 .Previous_Works_Caption {
@@ -618,10 +624,11 @@ main {
 
   .About_Photo {
     min-height: 24rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .About_Photo_Arch {
-    width: clamp(10rem, 55vw, 16rem);
+  .About_Photo > img {
+    grid-column: 2 / 12;
   }
 
   .Previous_Works_Carousel {
@@ -978,6 +985,10 @@ main {
 /********** DESKTOP **********/
 
 @media (min-width: 60.0625rem) {
+  .Opening_Hours {
+    align-items: flex-start;
+  }
+
   .Events {
     margin-top: calc(var(--section-gap) + 5rem);
   }
