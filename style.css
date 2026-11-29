@@ -1,0 +1,299 @@
+/********** COLORS **********/
+
+:root {
+  --background-color: #f9f9f9;
+  --text-color-black: #29282b;
+  --text-color-white: #f9f9f9;
+  --section-color: #29282b;
+  --accent-color: #dde74c;
+
+  --biggers-exhibition: #25a0bf;
+  --flowers-exhibition: #b6250e;
+  --quiet-exhibition: #c5b6a3;
+}
+
+body {
+  background-color: var(--background-color);
+}
+
+/**** FONTS ****/
+
+/**** VARIABLER ****/
+
+:root {
+  /* Line Seed JP */
+  --display-large: 3rem;
+  --display-small: 2.5rem;
+  --h1: 2.09375rem;
+  --h2: 1.75rem;
+  --h3: 1.4375rem;
+  --h4: 1.1875rem;
+
+  /* Helvetica */
+  --p-large: 1rem;
+  --p-medium: 0.875rem;
+  --p-small: 0.8125rem;
+  --caption-large: 0.625rem;
+  --caption-small: 0.5rem;
+}
+
+/**** HEADINGS ****/
+
+h1 {
+  font-family: "Line Seed JP", sans-serif;
+  font-size: var(--h1);
+  font-weight: 800;
+}
+
+h2 {
+  font-family: "Line Seed JP", sans-serif;
+  font-size: var(--h2);
+  font-weight: 700;
+}
+
+h3 {
+  font-family: "Line Seed JP", sans-serif;
+  font-size: var(--h3);
+  font-weight: 400;
+}
+
+h4 {
+  font-family: "Line Seed JP", sans-serif;
+  font-size: var(--h4);
+  font-weight: 400;
+}
+
+/**** DISPLAY CLASSES ****/
+
+.display-large {
+  font-family: "Line Seed JP", sans-serif;
+  font-size: var(--display-large);
+  font-weight: bolder;
+}
+
+.display-small {
+  font-family: "Line Seed JP", sans-serif;
+  font-size: var(--display-small);
+  font-weight: bolder;
+}
+
+/**** BODY TEXT ****/
+
+p,
+a {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--p-large);
+  font-weight: 400;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.light {
+  font-weight: lighter;
+}
+
+.p-small {
+  font-size: var(--p-small);
+}
+
+.caption-large {
+  font-size: var(--caption-large);
+}
+
+.caption-small {
+  font-size: var(--caption-small);
+}
+
+/**** NAVIGATION ****/
+
+.desktop-nav a,
+.desktop-nav button {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--p-large);
+  font-weight: 700;
+  color: var(--text-color-white);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/**** BUTTONS ****/
+
+/* PRIMARY BUTTON */
+
+.primary_button {
+  text-align: right;
+  padding: 1rem;
+
+  border: 2px solid var(--section-color);
+  background-color: var(--section-color);
+  color: var(--text-color-white);
+  text-decoration: none;
+  border-radius: 999px 0 0 999px;
+}
+
+/* SECONDARY BUTTOn */
+.secondary_button {
+  padding: 1rem;
+
+  border: 2px solid var(--background-color);
+  border-radius: 0 999px 999px 0;
+  background: none;
+  color: var(--background-color);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--p-large);
+  text-decoration: none;
+}
+
+.secondary_button_dark {
+  padding: 1rem;
+
+  border: 2px solid var(--section-color);
+  border-radius: 0 999px 999px 0;
+  background: none;
+  color: var(--section-color);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--p-large);
+  text-decoration: none;
+}
+
+.tertier_button {
+  padding: 0.5rem;
+
+  border: 2px solid var(--background-color);
+  border-radius: 0 999px 999px 0;
+  background: none;
+  color: var(--background-color);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--p-large);
+  text-decoration: none;
+}
+
+/********** EVENT CARD HOVER **********/
+
+.event_card {
+  transition: box-shadow 500ms ease-out;
+}
+
+.event_card:focus-within {
+  box-shadow: 9px 11px 17px rgba(41, 40, 43, 0.2);
+  box-shadow: 9px 11px 17px color-mix(in srgb, var(--section-color) 20%, transparent);
+}
+
+@media (hover: hover) {
+  .event_card:hover {
+    box-shadow: 9px 11px 17px rgba(41, 40, 43, 0.2);
+    box-shadow: 9px 11px 17px color-mix(in srgb, var(--section-color) 20%, transparent);
+  }
+}
+
+/**** DESKTOP ****/
+
+@media (min-width: 47.5625rem) {
+  :root {
+    --display-large: 3.8125rem;
+    --display-small: 3.0625rem;
+    --h1: 2.4375rem;
+    --h2: 1.9375rem;
+    --h3: 1.5625rem;
+    --h4: 1.25rem;
+  }
+}
+
+/***** ANIMATIONS ******/
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-scroll-reveal .scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+    transition:
+      opacity 650ms ease-out,
+      transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .has-scroll-reveal .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/***** PASSWORD SCREEN *****/
+
+html.password-is-locked,
+html.password-is-locked body {
+  overflow: hidden;
+}
+
+html.password-is-locked body > :not(.password-screen) {
+  visibility: hidden;
+}
+
+.password-screen {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: var(--section-color);
+}
+
+.password-screen form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(100%, 30rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background-color: var(--background-color);
+  color: var(--text-color-black);
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.password-screen h1 {
+  margin: 0;
+}
+
+.password-screen p,
+.password-screen label {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--p-medium);
+  line-height: 1.5;
+}
+
+.password-screen label {
+  font-weight: 700;
+}
+
+.password-screen input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem;
+  border: 1px solid var(--section-color);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.password-screen button {
+  align-self: flex-start;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--section-color);
+  color: var(--text-color-white);
+  cursor: pointer;
+  font: 700 var(--p-large) Helvetica, Arial, sans-serif;
+}
+
+.password-screen input:focus-visible,
+.password-screen button:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+#passwordError {
+  color: var(--flowers-exhibition);
+  font-weight: 700;
+}

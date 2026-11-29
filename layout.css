@@ -1,0 +1,33 @@
+/**** RESET ****/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/**** MOBILE-FIRST GRID ****/
+
+.sectionContainer {
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/**** LARGER SCREENS ****/
+
+@media (min-width: 47.5625rem) {
+  .sectionContainer {
+    padding: 0 4rem;
+  }
+}

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Kunsthal n Forside</title>
+
+    <!--Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP&display=swap" rel="stylesheet">
+
+    <!--CSS-->
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="content.css">
+
+    <!--Js-->
+    <script src="burger.js" defer></script>
+    <script src="password.js"></script>
+    <script src="index.js" defer></script>
+
+    <!-- FavIcon -->
+    <link rel="icon" type="image/x-icon" href="Logo/FAVNew.webp">
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content container sectionContainer">
+            <a href="/" class="logo">
+                <div>
+                    <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 637 136">
+                        <path fill="currentColor"
+                            d="M33,24v33l25-33h22l-28.05,36.55,29.05,53.45h-20.5l-21.51-37c-.62-.47-5.99,6.06-5.99,6.5v30.5H14V24h19Z" />
+                        <path fill="currentColor"
+                            d="M366,18v41c8.26-7.99,25.41-8.62,33.02.48,1.31,1.56,4.98,9.37,4.98,11.02v43.5h-18v-37.5c0-6.36-10.7-9.84-15.98-5.98-.95.69-4.02,5.37-4.02,5.98v37.5h-18V18h18Z" />
+                        <path fill="currentColor"
+                            d="M461,114v-5c-4.46,1.93-7.39,5.19-12.59,5.91-49.62,6.84-40.09-77.43,4.57-60.39,3.28,1.25,4.9,3.66,8.01,4.48v-5h18.01v60h-18ZM444.76,68.22c-17.88,2.58-16.81,35.1,6.69,30.73,14.43-2.68,13.02-33.58-6.69-30.73Z" />
+                        <path fill="currentColor"
+                            d="M105,54v38.5c0,.24,1.96,3.8,2.31,4.19,3.15,3.44,12.55,3.51,15.55-.33.91-1.17,3.14-7.68,3.14-8.86v-33.5h18v36.5c0,4.03-4.08,12.93-6.95,16.05-10.56,11.43-33.56,11.51-44.04-.05-1.36-1.5-6-9.5-6-11v-41.5h18Z" />
+                        <path fill="currentColor"
+                            d="M212,114h-16.5l-1.5-1.5v-37c0-.56-2.7-4.74-3.62-5.38-4.21-2.99-11.88-2.3-14.87,1.9-.81,1.14-2.52,7.39-2.52,8.48v33.5h-16.5l-1.5-1.5v-36c0-1.15,2.14-7.67,2.83-9.17,7.97-17.44,38.84-19.39,49.61-4.26.83,1.17,4.57,8.65,4.57,9.43v41.5Z" />
+                        <path fill="currentColor"
+                            d="M614,114h-18v-36.5c0-4.72-5.7-9.51-10.5-9.51-4,0-10.5,4.5-10.5,8.51v37.5h-18v-40.5c0-.56,2.92-7.31,3.57-8.43,12.16-20.87,53.43-13.07,53.43,10.43v38.5Z" />
+                        <path fill="currentColor"
+                            d="M260.76,93.23c-5.95-5.73-31.51.68-34.51-16.97-4.16-24.47,33.42-29.12,48.25-17.26,7.82,6.26-.81,8.52-4.99,13.95-4.07-5.71-19.13-10.14-23.97-4.9-7.15,7.73,17.33,9.38,21.27,10.64,5.43,1.74,11.38,5.27,12.77,11.23,6.79,29.07-42.83,31.77-56.41,14.42l8.33-11.11c7.15,5.23,17.78,11.15,26.75,7.49,3.08-1.26,5.19-4.93,2.52-7.49Z" />
+                        <polygon fill="currentColor"
+                            points="318 18 318 54 337 54 337 69.5 335.5 71 318 71 318 114 300 114 300 71 288 71 288 54 300 54 300 18 318 18" />
+                        <rect fill="currentColor" x="492" y="18" width="19" height="96" />
+                    </svg>
+                </div>
+            </a>
+            <nav class="desktop-nav">
+                <button class="exhibitions-toggle" type="button">
+                    Exhibitions
+                </button>
+
+                <a href="">Visits</a>
+                <a href="">Education</a>
+                <a href="">About</a>
+
+                <a href="" class="tertier_button">Opening hours</a>
+            </nav>
+            <button class="burger" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="burgerNav">
+
+                <div class="nav-main">
+                    <button class="exhibitions-toggle" type="button">
+                        Exhibitions
+                    </button>
+
+                    <a href="">Visits</a>
+                    <a href="">Education</a>
+                    <a href="">About</a>
+                </div>
+
+
+
+            </nav>
+            <div class="exhibitions-menu" hidden>
+
+                <button class="nav-back" type="button">
+                    ← BACK
+                </button>
+
+                <div class="exhibition-panel">
+
+                    <section class="current-exhibitions">
+
+                        <p class="caption">AKTUEL UDSTILLING</p>
+                        <a href="#">
+                            <article>
+                                <h2>FRAGMENTS AND FOCI</h2>
+                                <p class="light">Sandford Biggers</p>
+                            </article>
+                        </a>
+                    </section>
+
+
+                    <section class="previous-exhibitions">
+
+                        <p class="caption">TIDLIGERE UDSTILLINGER</p>
+                        <a href="#">
+                            <article>
+                                <h2>UNDER THE TALKING TREE</h2>
+                                <p class="light">Cole Lu | Ding Shilun | Jia Sung | Justin Han | Kara Chin | Manjari
+                                    Sharma | Maya Seas | Nina Molloy | Pauline Shaw |
+                                    Sanié Bokhari | Shyama Golden | Yongqi Tang</p>
+                            </article>
+                        </a>
+                        <a href="#">
+                            <article>
+                                <h2>OLE FAARUPS SAMLING</h2>
+                                <p class="light">Ole Faarup</p>
+                            </article>
+                        </a>
+                        <a href="#">
+                            <article>
+                                <h2>QUIET LIGHT</h2>
+                                <p class="light">Keita Morimoto</p>
+                            </article>
+                        </a>
+                        <a href="#">
+                            <article>
+                                <h2>I CAN BUY MYSELF FLOWERS</h2>
+                                <p class="light">Austyn Weiner | Ayako Rokkaku | Blair Saxon-Hill | Constantin Nitsche |
+                                    Esben Weile Kjær | Grace Weaver | Hannah van
+                                    Bart | Jammie Holmes | Karim Boumjimar | Mia Middleton | Nova Jiang | Soumya
+                                    Netrabile | Ulala Imai</p>
+                            </article>
+                        </a>
+                        <a href="#">
+                            <article>
+                                <h2>ABOUT A MOMENT<br>IN A MOMENT</h2>
+                                <p class="light">Danielle Mckinney</p>
+                            </article>
+                        </a>
+                    </section>
+
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+        <section class="hero container sectionContainer">
+
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-intro">
+                        <p class="bold">Baldersgade 14<br>2200 København N</p>
+                        <p>Kunsthal N</p>
+                    </div>
+
+                    <h1>THE HUMAN
+                        EXPERIENCED
+                        THROUGH ART</h1>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-image-slides">
+                    <img class="is-active" src="Img/WEBp/Hero_img.webp"
+                        alt="Textile artwork with black and white patterns">
+                    <img src="Img/WEBp/HeroImg2.webp" alt="Colorful textile artwork with geometric patterns">
+                    <img src="Img/WEBp/nyfigur.webp" alt="Sculpture exhibited at Kunsthal N">
+                </div>
+
+                <div class="hero-arch">
+
+                    <div class="Mobil_Arch">
+                        <svg width="184" height="243" viewBox="0 0 184 243" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M92.0836 -0.000488281C103.338 -0.000488281 114.491 1.84119 125.541 5.52454C136.386 9.00327 146.208 14.6306 155.007 22.4066C163.807 30.3871 170.866 40.8233 176.187 53.715C181.302 66.8113 183.86 82.7725 183.86 101.598L183.86 239.417C183.86 241.668 182.735 242.793 180.484 242.793H160.226C157.975 242.793 156.849 241.668 156.849 239.417L156.849 105.589C156.849 86.9674 153.984 71.8248 148.255 60.1608C142.525 48.7016 134.749 40.2094 124.927 34.6844C115.105 29.364 104.157 26.7038 92.0836 26.7038C80.2151 26.7038 69.3697 29.364 59.5474 34.6844C49.7252 40.2094 41.9492 48.7016 36.2196 60.1608C30.2853 71.8248 27.3181 86.9674 27.3181 105.589L27.3181 239.417C27.3181 241.668 26.0903 242.793 23.6348 242.793H3.68332C1.22775 242.793 -3.05176e-05 241.668 -3.05176e-05 239.417L-3.05176e-05 101.598C-3.05176e-05 82.7725 2.66017 66.8113 7.98056 53.715C13.3009 40.8233 20.463 30.3871 29.4668 22.4066C38.2659 14.6306 48.0881 9.00327 58.9335 5.52454C69.7789 1.84119 80.829 -0.000488281 92.0836 -0.000488281Z"
+                                fill="#29282B" />
+                        </svg>
+                    </div>
+
+                    <div class="Desk_Arch">
+                        <svg width="643" height="823" viewBox="0 0 643 823" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <g filter="url(#filter0_d_403_6030)">
+                                <path
+                                    d="M300 16C336.667 16 373 22 409 34C444.334 45.3333 476.334 63.6667 505 89C533.667 115 556.667 149 574 191C590.667 233.667 599 285.667 599 347L599 796C599 803.333 595.334 807 588 807H522C514.667 807 511 803.333 511 796L511 360C511 299.333 501.667 250 483 212C464.334 174.667 439 147 407 129C375 111.667 339.334 103 300 103C261.334 103 226 111.667 194 129C162 147 136.667 174.667 118 212C98.6669 250 89.0002 299.333 89.0002 360L89.0002 796C89.0002 803.333 85.0002 807 77.0002 807H12.0002C4.00018 807 0.000183105 803.333 0.000183105 796L0.000183105 347C0.000183105 285.667 8.66687 233.667 26.0002 191C43.3336 149 66.6669 115 96.0002 89C124.667 63.6667 156.667 45.3333 192 34C227.334 22 263.334 16 300 16Z"
+                                    fill="#29282B" />
+                            </g>
+                            <defs>
+                                <filter id="filter0_d_403_6030" x="0" y="0" width="643" height="823"
+                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                    <feColorMatrix in="SourceAlpha" type="matrix"
+                                        values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                                    <feOffset dx="28" />
+                                    <feGaussianBlur stdDeviation="8" />
+                                    <feComposite in2="hardAlpha" operator="out" />
+                                    <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0" />
+                                    <feBlend mode="normal" in2="BackgroundImageFix"
+                                        result="effect1_dropShadow_403_6030" />
+                                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_403_6030"
+                                        result="shape" />
+                                </filter>
+                            </defs>
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="" class="primary_button">Current exhibition</a>
+                <a href="#previous-exhibitions" class="secondary_button_dark">previous exhibitions</a>
+            </div>
+
+        </section>
+
+        <section class="Current_Section container sectionContainer">
+            <div class="Artist_Presenter">
+                <div class="exhibition_name">
+                    <h2>Current Exhibition</h2>
+                    <h3>FRAGMENTS AND FOCI </h3>
+                </div>
+                <div class="Artist_Pic">
+                    <img src="Img/WEBp/SANDFORD.webp" alt="Portrait of artist Sandford Biggers">
+
+                </div>
+                <div class="exhibition_name">
+                    <p class="light">Sandford Biggers</p>
+                    <p>7. oktober - 21. februar 2027</p>
+                </div>
+            </div>
+
+            <div class="Exhibition_Gallery">
+                <div class="Exhibition_Gallery_Track">
+                    <img src="Img/WEBp/Karrusel1.webp" alt="Artwork from the Fragments and Foci exhibition">
+                    <img src="Img/WEBp/Karrusel2.webp" alt="Artwork from the Fragments and Foci exhibition">
+                    <img src="Img/WEBp/Karrusel3.webp" alt="Artwork from the Fragments and Foci exhibition">
+                </div>
+            </div>
+
+            <div class="Statue_Layers" aria-hidden="true">
+                <img class="Statue_Body" src="Img/WEBp/STATUE_BODY.webp" alt="">
+                <img class="Statue_Head" src="Img/WEBp/STATUE_HEAD.webp" alt="">
+            </div>
+
+        </section>
+
+        <section class="sectionContainer Events">
+            <h2>Upcoming events</h2>
+            <div class="Card_Container">
+                <div class="card">
+                    <h3>Guided Tour</h3>
+                    <div class="container event_card">
+
+                        <img src="Img/WEBp/guidedtour.webp" alt="Guided tour of the exhibition">
+
+
+                        <div class="event_info">
+                            <div>
+                                <p>This November and December you can join artistic director, Thomas Asbæk, for a guided
+                                    tour of the exhibition “Fragments
+                                    and Foci.” Get insights and stories about the works and learn more about how the
+                                    exhibition came alive. </p>
+                                <p>November 26 at 14.30. <br>December 10 at 16.00. </p>
+                                <p>Sign up for a tour via
+                                    info@kunsthaln.dk <br><span class="p-small">Free entry.</span></p>
+                            </div>
+                            <a class="secondary_button secondary_button_dark" href="">Read more</a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>DECEMBER MARKET</h3>
+                    <div class="container event_card">
+
+                        <img src="Img/WEBp/DECEMBER_MARKET.webp" alt="December market event">
+
+
+                        <div class="event_info">
+                            <div>
+                                <p>For the first time in the history of Kunsthal n, we are having a December market!Join
+                                    us for a cosy Saturday where you
+                                    can support local and talented vendors, and experience all their delicious and
+                                    creative crafts.</p>
+                                <p>December 12 at 10-16.</p>
+                                <p>Psst! Wanna get a booth? <br>
+                                    E-mail us at
+                                    info@kunsthaln.dk<br><span class="p-small"></span></p>
+                            </div>
+                            <a class="secondary_button secondary_button_dark" href="">Read more</a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Guided Tour</h3>
+                    <div class="container event_card">
+
+                        <img src="Img/WEBp/guidedtour.webp" alt="Guided tour of the exhibition">
+
+
+                        <div class="event_info">
+                            <div>
+                                <p>This November and December you can join artistic director, Thomas Asbæk, for a guided
+                                    tour of the exhibition “Fragments
+                                    and Foci.” Get insights and stories about the works and learn more about how the
+                                    exhibition came alive. </p>
+                                <p>November 26 at 14.30. <br>December 10 at 16.00. </p>
+                                <p>Sign up for a tour via
+                                    info@kunsthaln.dk <br><span class="p-small">Free entry.</span></p>
+                            </div>
+                            <a class="secondary_button secondary_button_dark" href="">Read more</a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>DECEMBER MARKET</h3>
+                    <div class="container event_card">
+
+                        <img src="Img/WEBp/DECEMBER_MARKET.webp" alt="December market event">
+
+
+                        <div class="event_info">
+                            <div>
+                                <p>For the first time in the history of Kunsthal n, we are having a December market!Join
+                                    us for a cosy Saturday where you
+                                    can support local and talented vendors, and experience all their delicious and
+                                    creative crafts.</p>
+                                <p>December 12 at 10-16.</p>
+                                <p>Psst! Wanna get a booth? <br>
+                                    E-mail us at
+                                    info@kunsthaln.dk<br><span class="p-small"></span></p>
+                            </div>
+                            <a class="secondary_button secondary_button_dark" href="">Read more</a>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="Events_Scrollbar" hidden>
+                <input type="range" min="0" max="1" value="0" step="any" aria-label="Scroll through events">
+            </div>
+        </section>
+
+        <h2 class="Former_Exhibitions_Heading sectionContainer">Former exhibitions</h2>
+        <section class="Former_Exhibitions" id="previous-exhibitions" aria-label="Former exhibitions">
+            <div class="Former_Exhibitions_Track">
+                <article class="Former_Exhibition_Card">
+                    <img class="Former_Exhibition_Image" src="Img/WEBp/AboutAMoment.webp" alt="" aria-hidden="true">
+                    <a class="Former_Exhibition_Link" href="#">
+                        <div class="Former_Exhibition_Content">
+                            <h3 class="Former_Exhibition_Title">About a Moment in a Moment</h3>
+                            <p class="Former_Exhibition_Artist">Danielle Mckinney</p>
+                            <p class="Former_Exhibition_Date">24. august - 2. februar 2025</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="Former_Exhibition_Card">
+                    <img class="Former_Exhibition_Image" src="Img/WEBp/Quiet.webp" alt="" aria-hidden="true">
+                    <a class="Former_Exhibition_Link" href="#">
+                        <div class="Former_Exhibition_Content">
+                            <h3 class="Former_Exhibition_Title">Quiet Light</h3>
+                            <p class="Former_Exhibition_Artist">Keita Morimoto</p>
+                            <p class="Former_Exhibition_Date">27. august - 1. februar 2026</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="Former_Exhibition_Card">
+                    <img class="Former_Exhibition_Image" src="Img/WEBp/Under.webp" alt="" aria-hidden="true">
+                    <a class="Former_Exhibition_Link" href="#">
+                        <div class="Former_Exhibition_Content">
+                            <h3 class="Former_Exhibition_Title">Under the Talking Tree</h3>
+                            <p class="Former_Exhibition_Artist">
+                                Cole Lu | Ding Shilun | Jia Sung | Justin Han | Kara Chin | Manjari Sharma | Maya
+                                Seas |
+                                Nina Molloy | Pauline Shaw |
+                                Sanié Bokhari | Shyama Golden | Yongqi Tang
+                            </p>
+                            <p class="Former_Exhibition_Date">1. marts - 3. august 2025</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="Former_Exhibition_Card">
+                    <img class="Former_Exhibition_Image" src="Img/WEBp/OLE.webp" alt="" aria-hidden="true">
+                    <a class="Former_Exhibition_Link" href="#">
+                        <div class="Former_Exhibition_Content">
+                            <h3 class="Former_Exhibition_Title">Ole Faarups Samling</h3>
+                            <p class="Former_Exhibition_Artist">Ole Faarup</p>
+                            <p class="Former_Exhibition_Date">16. august - 19. august 2025</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="Former_Exhibition_Card">
+                    <img class="Former_Exhibition_Image" src="Img/WEBp/FLOWERS.webp" alt="" aria-hidden="true">
+                    <a class="Former_Exhibition_Link" href="#">
+                        <div class="Former_Exhibition_Content">
+                            <h3 class="Former_Exhibition_Title">I Can Buy Myself Flowers</h3>
+                            <p class="Former_Exhibition_Artist">Austyn Weiner | Ayako Rokkaku | Blair Saxon-Hill |
+                                Constantin Nitsche | Esben Weile Kjær | Grace Weaver | Hannah van
+                                Bart | Jammie Holmes | Karim Boumjimar | Mia Middleton | Nova Jiang | Soumya
+                                Netrabile |
+                                Ulala Imai</p>
+                            <p class="Former_Exhibition_Date" aria-hidden="true">8. marts - 13. september 2026</p>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </section>
+        <section class="About_Visit_Section" lang="en" aria-label="About Kunsthal n and opening hours">
+            <section class="About_Intro" id="about-kunsthal-n" aria-label="About Kunsthal n">
+                <h2>About Kunsthal n</h2>
+                <p class="About_Description">
+                    Kunsthal n opened its doors for the first time on August 24, 2024, and is Nørrebro's new
+                    art institution for international contemporary art. Housed in a former factory building
+                    at Baldersgade 14, we present exhibitions featuring artists and perspectives from around
+                    the world—from New York to Tokyo and Mexico City.
+                </p>
+                <div class="About_Action">
+                    <p>Read more about Kunsthal n</p>
+                    <a class="About_Visit_Link secondary_button" href="#">Read more</a>
+                </div>
+            </section>
+
+            <figure class="About_Photo About_Photo_Visitors">
+                <div class="About_Photo_Arch">
+                    <img src="Img/WEBp/ABOUT.webp" alt="Visitors in the Kunsthal n exhibition space">
+                </div>
+            </figure>
+
+            <figure class="About_Photo About_Photo_Entrance">
+                <div class="About_Photo_Arch">
+                    <img src="Img/WEBp/OPENING.webp" alt="Visitors at the entrance to Kunsthal n">
+                </div>
+            </figure>
+
+            <section class="Opening_Hours" id="visit" aria-labelledby="Opening_Hours_Title">
+                <div class="Opening_Hours_Content">
+                    <h2 id="Opening_Hours_Title">Opening hours</h2>
+                    <p>
+                        Thursday 2:00 pm - 6:00 pm<br>
+                        Friday 2:00 pm - 6:00 pm<br>
+                        Saturday - Sunday 10:00 am - 3:00 pm
+                    </p>
+                    <p>School visits Monday-Friday, 9:00 am - 2:00 pm by appointment.</p>
+                    <p><strong>Please note:</strong> Kunsthal n is closed between exhibitions.</p>
+                    <p>
+                        Kunsthal n is wheelchair accessible. A wheelchair lift connects the ground floor and
+                        first floor, and an accessible toilet is available on the first floor.
+                    </p>
+                </div>
+            </section>
+        </section>
+
+        <section class="Previous_Works_Section" lang="en" aria-labelledby="Previous_Works_Heading">
+            <h2 class="Previous_Works_Heading" id="Previous_Works_Heading">Previous works</h2>
+            <div class="Previous_Works_Carousel">
+                <div class="Previous_Works_Track" id="Previous_Works_Track" role="region"
+                    aria-roledescription="carousel" aria-label="Previous works" tabindex="0">
+                    <article class="Previous_Works_Card" aria-label="Work 1 of 7">
+                        <div class="About_Photo_Arch Previous_Works_Arch">
+                            <img src="Img/WEBp/tidligere.webp" alt="Temporary image of an artwork">
+                        </div>
+                        <p class="Previous_Works_Caption">XXXX</p>
+                    </article>
+                    <article class="Previous_Works_Card" aria-label="Work 2 of 7">
+                        <div class="About_Photo_Arch Previous_Works_Arch">
+                            <img src="Img/WEBp/tidligere2.webp" alt="Temporary image of an artwork">
+                        </div>
+                        <p class="Previous_Works_Caption">XXXX</p>
+                    </article>
+                    <article class="Previous_Works_Card" aria-label="Work 3 of 7">
+                        <div class="About_Photo_Arch Previous_Works_Arch">
+                            <img src="Img/WEBp/tidligere3.webp" alt="Temporary image of an artwork">
+                        </div>
+                        <p class="Previous_Works_Caption">XXXX</p>
+                    </article>
+                    <article class="Previous_Works_Card" aria-label="Work 4 of 7">
+                        <div class="About_Photo_Arch Previous_Works_Arch">
+                            <img src="Img/WEBp/tidligere4.webp" alt="Temporary image of an artwork">
+                        </div>
+                        <p class="Previous_Works_Caption">XXXX</p>
+                    </article>
+                    <article class="Previous_Works_Card" aria-label="Work 5 of 7">
+                        <div class="About_Photo_Arch Previous_Works_Arch">
+                            <img src="Img/WEBp/tidligere5.webp" alt="Temporary image of an artwork">
+                        </div>
+                        <p class="Previous_Works_Caption">XXXX</p>
+                    </article>
+                    <article class="Previous_Works_Card" aria-label="Work 6 of 7">
+                        <div class="About_Photo_Arch Previous_Works_Arch">
+                            <img src="Img/WEBp/tidligere6.webp" alt="Temporary image of an artwork">
+                        </div>
+                        <p class="Previous_Works_Caption">XXXX</p>
+                    </article>
+                    <article class="Previous_Works_Card" aria-label="Work 7 of 7">
+                        <div class="About_Photo_Arch Previous_Works_Arch">
+                            <img src="Img/WEBp/tidligere7.webp" alt="Temporary image of an artwork">
+                        </div>
+                        <p class="Previous_Works_Caption">XXXX</p>
+                    </article>
+                </div>
+                <button class="Previous_Works_Control Previous_Works_Control--previous secondary_button_dark"
+                    type="button" aria-label="Previous work" aria-controls="Previous_Works_Track" disabled>
+                    <svg viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+                        <path d="M10 4 2 12l8 8M2 12h28" />
+                    </svg>
+                </button>
+                <button class="Previous_Works_Control secondary_button_dark" type="button" aria-label="Next work"
+                    aria-controls="Previous_Works_Track">
+                    <svg viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+                        <path d="m22 4 8 8-8 8m8-8H2" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="Site_Footer" lang="en">
+        <figure class="Site_Footer_Statue Site_Footer_Statue--left" aria-hidden="true">
+            <img src="Img/WEBp/Footerstatue.webp" alt="">
+        </figure>
+        <figure class="Site_Footer_Statue Site_Footer_Statue--right" aria-hidden="true">
+            <img src="Img/WEBp/nyfigur.webp" alt="">
+        </figure>
+
+        <div class="Site_Footer_Content">
+            <section class="Footer_Newsletter" aria-labelledby="Footer_Newsletter_Title">
+                <h2 id="Footer_Newsletter_Title">Sign up for our<br>newsletter</h2>
+                <p>Get updates on upcoming events and exhibitions</p>
+                <div class="Footer_Newsletter_Form" role="group" aria-label="Newsletter signup">
+                    <input type="email" name="email" placeholder="Email" aria-label="Your email address"
+                        autocomplete="email">
+                    <button type="button">Subscribe</button>
+                </div>
+            </section>
+
+            <address class="Site_Footer_Contact">
+                <p>Baldersgade 14 &middot; 2200 Copenhagen N</p>
+                <p>
+                    <strong>Opening hours:</strong><br>
+                    Thursday 2:00 pm - 6:00 pm,<br>
+                    Friday 2:00 pm - 6:00 pm,<br>
+                    Saturday - Sunday 10:00 am - 3:00 pm
+                </p>
+                <p>School visits Monday - Friday, 9:00 am - 2:00 pm by appointment.</p>
+                <p>
+                    <a href="tel:+4553781527">+45 53781527</a><br>
+                    <a href="mailto:info@kunsthaln.dk">info@kunsthaln.dk</a>
+                </p>
+            </address>
+
+            <nav class="Site_Footer_Navigation" aria-label="Footer">
+                <a href="#previous-exhibitions">Exhibitions</a>
+                <a href="#visit">Visit</a>
+                <a href="mailto:info@kunsthaln.dk?subject=Education">Education</a>
+                <a href="#about-kunsthal-n">About Kunsthal n</a>
+            </nav>
+        </div>
+
+        <a class="Site_Footer_Brandmark" href="/" aria-label="Kunsthal n - homepage">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 637 96" aria-hidden="true" focusable="false">
+                <path fill="currentColor"
+                    d="M33,24v33l25-33h22l-28.05,36.55,29.05,53.45h-20.5l-21.51-37c-.62-.47-5.99,6.06-5.99,6.5v30.5H14V24h19Z" />
+                <path fill="currentColor"
+                    d="M366,18v41c8.26-7.99,25.41-8.62,33.02.48,1.31,1.56,4.98,9.37,4.98,11.02v43.5h-18v-37.5c0-6.36-10.7-9.84-15.98-5.98-.95.69-4.02,5.37-4.02,5.98v37.5h-18V18h18Z" />
+                <path fill="currentColor"
+                    d="M461,114v-5c-4.46,1.93-7.39,5.19-12.59,5.91-49.62,6.84-40.09-77.43,4.57-60.39,3.28,1.25,4.9,3.66,8.01,4.48v-5h18.01v60h-18ZM444.76,68.22c-17.88,2.58-16.81,35.1,6.69,30.73,14.43-2.68,13.02-33.58-6.69-30.73Z" />
+                <path fill="currentColor"
+                    d="M105,54v38.5c0,.24,1.96,3.8,2.31,4.19,3.15,3.44,12.55,3.51,15.55-.33.91-1.17,3.14-7.68,3.14-8.86v-33.5h18v36.5c0,4.03-4.08,12.93-6.95,16.05-10.56,11.43-33.56,11.51-44.04-.05-1.36-1.5-6-9.5-6-11v-41.5h18Z" />
+                <path fill="currentColor"
+                    d="M212,114h-16.5l-1.5-1.5v-37c0-.56-2.7-4.74-3.62-5.38-4.21-2.99-11.88-2.3-14.87,1.9-.81,1.14-2.52,7.39-2.52,8.48v33.5h-16.5l-1.5-1.5v-36c0-1.15,2.14-7.67,2.83-9.17,7.97-17.44,38.84-19.39,49.61-4.26.83,1.17,4.57,8.65,4.57,9.43v41.5Z" />
+                <path fill="currentColor"
+                    d="M614,114h-18v-36.5c0-4.72-5.7-9.51-10.5-9.51-4,0-10.5,4.5-10.5,8.51v37.5h-18v-40.5c0-.56,2.92-7.31,3.57-8.43,12.16-20.87,53.43-13.07,53.43,10.43v38.5Z" />
+                <path fill="currentColor"
+                    d="M260.76,93.23c-5.95-5.73-31.51.68-34.51-16.97-4.16-24.47,33.42-29.12,48.25-17.26,7.82,6.26-.81,8.52-4.99,13.95-4.07-5.71-19.13-10.14-23.97-4.9-7.15,7.73,17.33,9.38,21.27,10.64,5.43,1.74,11.38,5.27,12.77,11.23,6.79,29.07-42.83,31.77-56.41,14.42l8.33-11.11c7.15,5.23,17.78,11.15,26.75,7.49,3.08-1.26,5.19-4.93,2.52-7.49Z" />
+                <polygon fill="currentColor"
+                    points="318 18 318 54 337 54 337 69.5 335.5 71 318 71 318 114 300 114 300 71 288 71 288 54 300 54 300 18 318 18" />
+                <rect fill="currentColor" x="492" y="18" width="19" height="96" />
+            </svg>
+        </a>
+    </footer>
+</body>
+
+
+
+</html>
