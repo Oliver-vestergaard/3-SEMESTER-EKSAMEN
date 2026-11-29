@@ -442,6 +442,10 @@ main {
   gap: 0.125rem;
 }
 
+.Previous_Works_Controls {
+  display: contents;
+}
+
 .Previous_Works_Control {
   display: grid;
   width: var(--previous-works-control-width);
@@ -510,7 +514,6 @@ main {
 .Previous_Works_Caption {
   margin: 0;
   color: inherit;
-  font-weight: 700;
 }
 
 .Opening_Hours {
@@ -606,7 +609,7 @@ main {
   .About_Intro {
     min-height: 30rem;
     padding: 2rem 1.5rem;
-    border-top-right-radius: 2rem;
+    border-top-right-radius: 0;
   }
 
   .About_Description {
@@ -622,38 +625,38 @@ main {
   }
 
   .Previous_Works_Carousel {
+    --previous-works-arch-width: clamp(10rem, 55vw, 16rem);
     --previous-works-control-width: clamp(3rem, calc(22.5vw - 1.5rem), 4rem);
     width: calc(100% + 1rem);
     margin-left: -0.5rem;
-    grid-template-columns:
-      minmax(0, 1fr)
-      var(--previous-works-control-width)
-      var(--previous-works-control-width)
-      minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "track track track track"
-      ". previous next .";
-    gap: 1.5rem 0.5rem;
-  }
-
-  .Previous_Works_Control--previous {
-    grid-area: previous;
-    justify-self: center;
-  }
-
-  .Previous_Works_Control:last-child {
-    grid-area: next;
-    justify-self: center;
+      "track"
+      "controls";
+    gap: 1.5rem;
   }
 
   .Previous_Works_Track {
     grid-area: track;
   }
 
+  .Previous_Works_Arch {
+    width: var(--previous-works-arch-width);
+  }
+
+  .Previous_Works_Controls {
+    display: flex;
+    grid-area: controls;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--previous-works-arch-width);
+    margin: 0 auto;
+  }
+
   .Opening_Hours {
     min-height: 30rem;
     padding: 2rem 1.5rem 2rem 3rem;
-    border-bottom-left-radius: 2rem;
+    border-bottom-left-radius: 0;
   }
 
   .Card_Container {

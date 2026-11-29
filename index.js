@@ -148,10 +148,10 @@ document.querySelectorAll(".Former_Exhibition_Link, .About_Visit_Link").forEach(
 
 const previousWorksTrack = document.querySelector(".Previous_Works_Track");
 const previousWorksPreviousButton = document.querySelector(
-  '.Previous_Works_Control[aria-label="Forrige værk"]'
+  '.Previous_Works_Control[aria-label="Previous work"]'
 );
 const previousWorksNextButton = document.querySelector(
-  '.Previous_Works_Control[aria-label="Næste værk"]'
+  '.Previous_Works_Control[aria-label="Next work"]'
 );
 
 if (
