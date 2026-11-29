@@ -114,6 +114,12 @@ main {
   gap: 0.5rem;
 }
 
+@media (max-width: 47.5rem) {
+  .hero-buttons a {
+    text-align: center;
+  }
+}
+
 /********** CURRENT EXHIBITION **********/
 
 .Current_Section {
