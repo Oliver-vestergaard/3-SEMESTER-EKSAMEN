@@ -266,9 +266,9 @@
 
 /**** NAVIGATION HOVER ****/
 
-.desktop-nav a:hover,
+.desktop-nav a:not(.tertier_button):hover,
 .desktop-nav button:hover,
-.burgerNav a:hover,
+.burgerNav a:not(.tertier_button):hover,
 .exhibitions-toggle:hover {
   color: var(--accent-color);
   transition: color 0.2s ease;
