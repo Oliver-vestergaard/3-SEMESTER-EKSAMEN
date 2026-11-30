@@ -108,6 +108,17 @@
   cursor: pointer;
 }
 
+/**** SIDE MENU LINK INDICATORS ****/
+
+.burgerNav a,
+.burgerNav .exhibitions-toggle,
+.exhibitions-menu .nav-back,
+.exhibition-panel a p {
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent-color);
+  text-underline-offset: 0.15em;
+}
+
 /**** EXHIBITIONS PANEL ****/
 .exhibition-panel a {
   color: var(--accent-color);
