@@ -167,6 +167,18 @@ main {
   margin-bottom: 0.5rem;
 }
 
+.exhibition_cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.exhibition_cta p {
+  margin: 0;
+}
+
 .exhibition_name h2 {
   margin-top: 1rem;
   margin-bottom: 1rem;
