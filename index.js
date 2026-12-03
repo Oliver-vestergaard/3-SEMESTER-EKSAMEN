@@ -12,133 +12,191 @@ window.setInterval(() => {
   heroImages[currentHeroImageIndex].classList.add("is-active");
 }, 5000);
 
-const eventTrack = document.querySelector(".Card_Container");
-const eventScrollbar = document.querySelector(".Events_Scrollbar");
-const eventSlider = eventScrollbar
-  ? eventScrollbar.querySelector('input[type="range"]')
-  : null;
+const setupCarouselScrollbar = (
+  trackSelector,
+  cardSelector,
+  scrollbarSelector,
+  endSpacerClass,
+  valueOffset = 0,
+  respectVisibleCards = false
+) => {
+  const track = document.querySelector(trackSelector);
+  const scrollbar = document.querySelector(scrollbarSelector);
+  const slider = scrollbar
+    ? scrollbar.querySelector('input[type="range"]')
+    : null;
 
-if (eventTrack && eventScrollbar && eventSlider) {
-  const eventCards = Array.from(eventTrack.querySelectorAll(".event_card"));
-
-  if (eventCards.length > 1) {
-    eventTrack.classList.add("has-event-scroll");
-    eventSlider.max = String(eventCards.length - 1);
-    eventScrollbar.hidden = false;
-
-    const getEventPositions = () => {
-      const trackLeft = eventTrack.getBoundingClientRect().left;
-      return eventCards.map(
-        (card) => card.getBoundingClientRect().left - trackLeft + eventTrack.scrollLeft
-      );
-    };
-
-    const getSliderValueForScrollPosition = () => {
-      const positions = getEventPositions();
-      const scrollLeft = eventTrack.scrollLeft;
-      const nearestIndex = positions.reduce(
-        (nearest, position, index) =>
-          Math.abs(position - scrollLeft) < Math.abs(positions[nearest] - scrollLeft)
-            ? index
-            : nearest,
-        0
-      );
-
-      if (Math.abs(positions[nearestIndex] - scrollLeft) < 1) {
-        return nearestIndex;
-      }
-
-      for (let index = 0; index < positions.length - 1; index += 1) {
-        if (scrollLeft < positions[index + 1]) {
-          const progress =
-            (scrollLeft - positions[index]) /
-            (positions[index + 1] - positions[index]);
-          return index + Math.max(0, Math.min(1, progress));
-        }
-      }
-
-      return positions.length - 1;
-    };
-
-    let scrollFrame = 0;
-    let isScrubbing = false;
-    const syncSliderToScrollPosition = () => {
-      window.cancelAnimationFrame(scrollFrame);
-      scrollFrame = window.requestAnimationFrame(() => {
-        eventSlider.value = String(getSliderValueForScrollPosition());
-      });
-    };
-
-    const scrollToEvent = (index, behavior) => {
-      eventTrack.scrollTo({
-        left: getEventPositions()[index],
-        behavior,
-      });
-    };
-
-    const finishScrubbing = () => {
-      if (!isScrubbing) {
-        return;
-      }
-
-      isScrubbing = false;
-      eventTrack.classList.remove("is-scrubbing");
-
-      const nearestEventIndex = Math.round(Number(eventSlider.value));
-      eventSlider.value = String(nearestEventIndex);
-      scrollToEvent(nearestEventIndex, "smooth");
-    };
-
-    eventSlider.addEventListener("pointerdown", () => {
-      isScrubbing = true;
-      eventTrack.classList.add("is-scrubbing");
-    });
-
-    eventSlider.addEventListener("input", () => {
-      if (!isScrubbing) {
-        return;
-      }
-
-      const positions = getEventPositions();
-      const value = Number(eventSlider.value);
-      const startIndex = Math.floor(value);
-      const endIndex = Math.min(startIndex + 1, positions.length - 1);
-      const progress = value - startIndex;
-      eventTrack.scrollLeft =
-        positions[startIndex] + (positions[endIndex] - positions[startIndex]) * progress;
-    });
-
-    window.addEventListener("pointerup", finishScrubbing);
-    window.addEventListener("pointercancel", finishScrubbing);
-    eventSlider.addEventListener("change", finishScrubbing);
-
-    eventSlider.addEventListener("keydown", (event) => {
-      const currentIndex = Math.round(Number(eventSlider.value));
-      let nextIndex = currentIndex;
-
-      if (event.key === "ArrowRight" || event.key === "ArrowUp" || event.key === "PageDown") {
-        nextIndex += 1;
-      } else if (event.key === "ArrowLeft" || event.key === "ArrowDown" || event.key === "PageUp") {
-        nextIndex -= 1;
-      } else if (event.key === "Home") {
-        nextIndex = 0;
-      } else if (event.key === "End") {
-        nextIndex = eventCards.length - 1;
-      } else {
-        return;
-      }
-
-      event.preventDefault();
-      nextIndex = Math.max(0, Math.min(eventCards.length - 1, nextIndex));
-      eventSlider.value = String(nextIndex);
-      scrollToEvent(nextIndex, "smooth");
-    });
-
-    eventTrack.addEventListener("scroll", syncSliderToScrollPosition, { passive: true });
-    window.addEventListener("resize", syncSliderToScrollPosition);
-    syncSliderToScrollPosition();
+  if (!track || !scrollbar || !slider) {
+    return;
   }
-}
+
+  const cards = Array.from(track.querySelectorAll(cardSelector));
+
+  if (cards.length < 2) {
+    return;
+  }
+
+  if (endSpacerClass) {
+    track.classList.add(endSpacerClass);
+  }
+
+  let maximumCardIndex = cards.length - 1;
+  const updateSliderRange = () => {
+    if (respectVisibleCards) {
+      const firstCardWidth = cards[0].getBoundingClientRect().width;
+      const visibleCardCount = firstCardWidth
+        ? Math.max(
+            1,
+            Math.min(cards.length, Math.round(track.clientWidth / firstCardWidth))
+          )
+        : 1;
+      maximumCardIndex = Math.max(0, cards.length - visibleCardCount);
+    }
+
+    slider.min = String(valueOffset);
+    slider.max = String(maximumCardIndex + valueOffset);
+    const currentIndex = Math.round(Number(slider.value) - valueOffset);
+    slider.value = String(
+      Math.max(0, Math.min(maximumCardIndex, currentIndex)) + valueOffset
+    );
+    scrollbar.hidden = maximumCardIndex === 0;
+  };
+
+  updateSliderRange();
+
+  const getCardPositions = () => {
+    const trackLeft = track.getBoundingClientRect().left;
+    return cards.map(
+      (card) => card.getBoundingClientRect().left - trackLeft + track.scrollLeft
+    );
+  };
+
+  const getSliderValueForScrollPosition = () => {
+    const positions = getCardPositions();
+    const scrollLeft = track.scrollLeft;
+    const nearestIndex = positions.reduce(
+      (nearest, position, index) =>
+        Math.abs(position - scrollLeft) < Math.abs(positions[nearest] - scrollLeft)
+          ? index
+          : nearest,
+      0
+    );
+
+    if (Math.abs(positions[nearestIndex] - scrollLeft) < 1) {
+      return nearestIndex;
+    }
+
+    for (let index = 0; index < positions.length - 1; index += 1) {
+      if (scrollLeft < positions[index + 1]) {
+        const progress =
+          (scrollLeft - positions[index]) /
+          (positions[index + 1] - positions[index]);
+        return index + Math.max(0, Math.min(1, progress));
+      }
+    }
+
+    return positions.length - 1;
+  };
+
+  let scrollFrame = 0;
+  let isScrubbing = false;
+  const syncSliderToScrollPosition = () => {
+    window.cancelAnimationFrame(scrollFrame);
+    scrollFrame = window.requestAnimationFrame(() => {
+      slider.value = String(getSliderValueForScrollPosition() + valueOffset);
+    });
+  };
+
+  const scrollToCard = (index, behavior) => {
+    track.scrollTo({
+      left: getCardPositions()[index],
+      behavior,
+    });
+  };
+
+  const finishScrubbing = () => {
+    if (!isScrubbing) {
+      return;
+    }
+
+    isScrubbing = false;
+    track.classList.remove("is-scrubbing");
+
+    const nearestCardIndex = Math.max(
+      0,
+      Math.min(maximumCardIndex, Math.round(Number(slider.value) - valueOffset))
+    );
+    slider.value = String(nearestCardIndex + valueOffset);
+    scrollToCard(nearestCardIndex, "smooth");
+  };
+
+  slider.addEventListener("pointerdown", () => {
+    isScrubbing = true;
+    track.classList.add("is-scrubbing");
+  });
+
+  slider.addEventListener("input", () => {
+    if (!isScrubbing) {
+      return;
+    }
+
+    const positions = getCardPositions();
+    const value = Number(slider.value) - valueOffset;
+    const startIndex = Math.floor(value);
+    const endIndex = Math.min(startIndex + 1, positions.length - 1);
+    const progress = value - startIndex;
+    track.scrollLeft =
+      positions[startIndex] + (positions[endIndex] - positions[startIndex]) * progress;
+  });
+
+  window.addEventListener("pointerup", finishScrubbing);
+  window.addEventListener("pointercancel", finishScrubbing);
+  slider.addEventListener("change", finishScrubbing);
+
+  slider.addEventListener("keydown", (event) => {
+    const currentIndex = Math.round(Number(slider.value) - valueOffset);
+    let nextIndex = currentIndex;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowUp" || event.key === "PageDown") {
+      nextIndex += 1;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowDown" || event.key === "PageUp") {
+      nextIndex -= 1;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = maximumCardIndex;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    nextIndex = Math.max(0, Math.min(maximumCardIndex, nextIndex));
+    slider.value = String(nextIndex + valueOffset);
+    scrollToCard(nextIndex, "smooth");
+  });
+
+  track.addEventListener("scroll", syncSliderToScrollPosition, { passive: true });
+  window.addEventListener("resize", () => {
+    updateSliderRange();
+    syncSliderToScrollPosition();
+  });
+  syncSliderToScrollPosition();
+};
+
+setupCarouselScrollbar(
+  ".Card_Container",
+  ".event_card",
+  ".Events_Scrollbar",
+  "has-event-scroll"
+);
+setupCarouselScrollbar(
+  ".Former_Exhibitions_Track",
+  ".Former_Exhibition_Card",
+  ".Former_Exhibitions_Scrollbar",
+  null,
+  1,
+  true
+);
 
 document.querySelectorAll(".Former_Exhibition_Link, .About_Visit_Link").forEach((link) => {
   link.addEventListener("click", (event) => {
